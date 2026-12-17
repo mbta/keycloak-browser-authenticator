@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator;
+package org.mbta.keycloak.browser.authenticator;
 
 import java.util.List;
 import java.util.Locale;

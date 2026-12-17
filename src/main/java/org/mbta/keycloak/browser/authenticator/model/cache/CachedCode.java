@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator.model.cache;
+package org.mbta.keycloak.browser.authenticator.model.cache;
 
 import java.io.Serializable;
 

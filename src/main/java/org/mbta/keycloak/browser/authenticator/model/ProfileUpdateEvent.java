@@ -1,12 +1,10 @@
-package cz.integsoft.keycloak.browser.authenticator.model;
+package org.mbta.keycloak.browser.authenticator.model;
 
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * AWS update profile event model.
- *
- * @author integsoft
  */
 public class ProfileUpdateEvent {
 

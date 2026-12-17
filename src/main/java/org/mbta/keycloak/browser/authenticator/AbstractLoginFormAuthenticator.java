@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator;
+package org.mbta.keycloak.browser.authenticator;
 
 import org.keycloak.authentication.AbstractFormAuthenticator;
 import org.keycloak.authentication.AuthenticationFlowContext;
@@ -11,8 +11,6 @@ import jakarta.ws.rs.core.Response;
 
 /**
  * Abstract class for all authenticators containing utility methods for validation and error reporting.
- *
- * @author integsoft
  */
 public abstract class AbstractLoginFormAuthenticator extends AbstractFormAuthenticator {
 

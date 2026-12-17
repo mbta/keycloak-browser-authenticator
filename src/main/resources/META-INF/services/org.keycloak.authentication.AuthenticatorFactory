@@ -15,8 +15,8 @@
 # limitations under the License.
 #
 
-cz.integsoft.keycloak.browser.authenticator.EmailCodeAuthenticatorFactory
-cz.integsoft.keycloak.browser.authenticator.ResetCredentialChooseUser
-cz.integsoft.keycloak.browser.authenticator.UsernamePasswordFormFactory
-cz.integsoft.keycloak.browser.authenticator.IdpCreateUserIfUniqueAuthenticatorFactory
-cz.integsoft.keycloak.browser.authenticator.IdpPostLoginAuthenticatorFactory
+org.mbta.keycloak.browser.authenticator.EmailCodeAuthenticatorFactory
+org.mbta.keycloak.browser.authenticator.ResetCredentialChooseUser
+org.mbta.keycloak.browser.authenticator.UsernamePasswordFormFactory
+org.mbta.keycloak.browser.authenticator.IdpCreateUserIfUniqueAuthenticatorFactory
+org.mbta.keycloak.browser.authenticator.IdpPostLoginAuthenticatorFactory
