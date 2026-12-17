@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator;
+package org.mbta.keycloak.browser.authenticator;
 
 import java.util.List;
 import java.util.Map;
@@ -25,9 +25,6 @@ import static org.keycloak.broker.provider.AbstractIdentityProvider.BROKER_REGIS
 
 /**
  * IDP create user authenticator.
- *
- * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
- * @author Integsoft
  */
 public class IdpCreateUserIfUniqueAuthenticator extends org.keycloak.authentication.authenticators.broker.IdpCreateUserIfUniqueAuthenticator {
 

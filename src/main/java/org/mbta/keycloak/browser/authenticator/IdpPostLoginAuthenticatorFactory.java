@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator;
+package org.mbta.keycloak.browser.authenticator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,8 +13,6 @@ import org.keycloak.provider.ProviderConfigProperty;
 
 /**
  * Post login IDP authenticator factory.
- *
- * @author integsoft
  */
 public class IdpPostLoginAuthenticatorFactory implements AuthenticatorFactory {
 

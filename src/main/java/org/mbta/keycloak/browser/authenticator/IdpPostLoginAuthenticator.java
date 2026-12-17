@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator;
+package org.mbta.keycloak.browser.authenticator;
 
 import java.util.UUID;
 
@@ -13,8 +13,6 @@ import org.keycloak.models.UserModel;
 
 /**
  * Post login IDP authenticator.
- *
- * @author integsoft
  */
 public class IdpPostLoginAuthenticator implements Authenticator {
 

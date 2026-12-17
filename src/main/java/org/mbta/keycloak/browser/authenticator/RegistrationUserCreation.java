@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator;
+package org.mbta.keycloak.browser.authenticator;
 
 import java.net.URI;
 import java.time.LocalDate;
@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.Set;
 
 import org.jboss.logging.Logger;
 import org.keycloak.Config;
@@ -51,8 +52,6 @@ import jakarta.ws.rs.core.UriBuilder;
 
 /**
  * Registration user creation flow action.
- *
- * @author integsoft
  */
 public class RegistrationUserCreation implements FormAction, FormActionFactory {
 
@@ -82,58 +81,35 @@ public class RegistrationUserCreation implements FormAction, FormActionFactory {
 	@Override
 	public void validate(final ValidationContext context) {
 		final MultivaluedMap<String, String> formData = context.getHttpRequest().getDecodedFormParameters();
-		trimPhone(formData);
+		trimPhoneNumber(formData);
 		context.getEvent().detail(Details.REGISTER_METHOD, "form");
 
 		final List<FormMessage> errors = new ArrayList<>();
-		final String token = formData.getFirst("token");
-		final String robot = formData.getFirst("robot");
+
 		final String termsOfUse = formData.getFirst(REGISTRATION_FORM_TERMS_OF_USE);
-
-		if ((token != null && !token.equals(String.valueOf(LocalDate.now().getYear())) || robot != null)) {
-			errors.add(new FormMessage(null, "login.error.robot"));
-			context.validationError(formData, errors);
-			return;
-		}
-
 		if (termsOfUse == null || !termsOfUse.equals("on")) {
 			errors.add(new FormMessage(REGISTRATION_FORM_TERMS_OF_USE, "termsOfUseRequired"));
 		}
-
 		formData.remove(REGISTRATION_FORM_TERMS_OF_USE);
-		formData.remove("token");
 
 		final UserProfile profile = getOrCreateUserProfile(context, formData);
 		final Attributes attributes = profile.getAttributes();
 
 		final String email = attributes.getFirst(UserModel.EMAIL);
-		final String username = attributes.getFirst(UserModel.USERNAME);
-		final String firstName = attributes.getFirst(UserModel.FIRST_NAME);
-		final String lastName = attributes.getFirst(UserModel.LAST_NAME);
-
-		context.getEvent().detail(Details.EMAIL, email);
-		context.getEvent().detail(Details.USERNAME, username);
-		context.getEvent().detail(Details.FIRST_NAME, firstName);
-		context.getEvent().detail(Details.LAST_NAME, lastName);
-
-		if (context.getRealm().isRegistrationEmailAsUsername()) {
-			context.getEvent().detail(Details.USERNAME, email);
-		}
-
 		final String mobileAreaCode = formData.getFirst(REGISTRATION_FORM_NAME_MOBILE_AREA_CODE);
 		final String mobileNumber = formData.getFirst(REGISTRATION_FORM_NAME_MOBILE_PHONE);
 
-		if (email != null && email.toLowerCase(Locale.US).contains(EMAIL_MBTA_DOMAIN)) {
+		if (email != null && email.trim().toLowerCase(Locale.US).endsWith("@" + EMAIL_MBTA_DOMAIN)) {
 			final IdentityProviderModel idpm = getFirstIdentityProvider(context);
-			final String loginUrl = Urls.identityProviderAuthnRequest(prepareBaseUriBuilder(context), idpm.getAlias(), context.getRealm().getName()).toString();
-			errors.add(new FormMessage(UserModel.EMAIL, REGISTRATION_FORBIDDEN_EMAIL, idpm != null ? loginUrl : ""));
+			final String loginUrl = idpm != null 
+				? Urls.identityProviderAuthnRequest(prepareBaseUriBuilder(context), idpm.getAlias(), context.getRealm().getName()).toString()
+				: "";
+			errors.add(new FormMessage(UserModel.EMAIL, REGISTRATION_FORBIDDEN_EMAIL, loginUrl));
 		}
 		if (mobileNumber != null && !mobileNumber.isBlank()) {
-			final Pattern p = Pattern.compile("^\\+[1-9]\\d{10}$");
-			final String mob = mobileAreaCode + mobileNumber;
-			logger.debugf("Validate mobile number %s", mob);
-			final Matcher m = p.matcher(mob);
-			if (!m.matches()) {
+			final Pattern phoneRegex = Pattern.compile("^\\+[1-9]\\d{10}$");
+			final String combinedNumber = mobileAreaCode + mobileNumber;
+			if (!phoneRegex.matcher(combinedNumber).matches()) {
 				errors.add(new FormMessage(REGISTRATION_FORM_NAME_MOBILE_PHONE, REGISTRATION_BAD_MOBILE_FORMAT));
 			}
 		}
@@ -149,10 +125,6 @@ public class RegistrationUserCreation implements FormAction, FormActionFactory {
 			final List<FormMessage> errs = Validation.getFormErrorsFromValidation(pve.getErrors());
 			if (errs != null) {
 				errors.addAll(errs);
-			}
-
-			if (pve.hasError(Messages.EMAIL_EXISTS, Messages.INVALID_EMAIL)) {
-				context.getEvent().detail(Details.EMAIL, attributes.getFirst(UserModel.EMAIL));
 			}
 
 			if (pve.hasError(Messages.EMAIL_EXISTS)) {
@@ -176,15 +148,15 @@ public class RegistrationUserCreation implements FormAction, FormActionFactory {
 			context.validationError(formData, errors);
 			return;
 		}
-		if (mobileNumber != null && !mobileNumber.isBlank()) {
-			context.getEvent().detail("mobileNumber", mobileAreaCode + mobileNumber);
-		}
 		context.success();
 	}
-
-	private void trimPhone(final MultivaluedMap<String, String> formData) {
-		if (formData.getFirst(REGISTRATION_FORM_NAME_MOBILE_PHONE) != null) {
-			formData.putSingle(REGISTRATION_FORM_NAME_MOBILE_PHONE, formData.getFirst(REGISTRATION_FORM_NAME_MOBILE_PHONE).replaceAll("\\(", "").replaceAll("\\)", "").replaceAll("-", "").replaceAll("[ ]", ""));
+	
+	private void trimPhoneNumber(final MultivaluedMap<String, String> formData) {
+		String phoneNumber = formData.getFirst(REGISTRATION_FORM_NAME_MOBILE_PHONE);
+		if (phoneNumber != null) {
+			// Removes spaces, dashes, parentheses, and dots in one pass
+			String trimmedPhoneNumber = phoneNumber.replaceAll("[\\s\\-().]", "");
+			formData.putSingle(REGISTRATION_FORM_NAME_MOBILE_PHONE, trimmedPhoneNumber);
 		}
 	}
 
@@ -227,7 +199,7 @@ public class RegistrationUserCreation implements FormAction, FormActionFactory {
 		final String email = formData.getFirst(UserModel.EMAIL);
 		String username = formData.getFirst(UserModel.USERNAME);
 
-		trimPhone(formData);
+		trimPhoneNumber(formData);
 
 		if (context.getRealm().isRegistrationEmailAsUsername()) {
 			username = email;

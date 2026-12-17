@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator.userprofile;
+package org.mbta.keycloak.browser.authenticator.userprofile;
 
 import java.util.List;
 import java.util.Map;
@@ -12,9 +12,6 @@ import org.keycloak.userprofile.UserProfile;
 
 /**
  * {@link AttributeChangeListener} to audit user profile attribute changes into {@link Event}. Adds info about user profile attribute change into {@link Event}'s detail field.
- *
- * @author Vlastimil Elias <velias@redhat.com>
- * @author Integsoft
  * @see UserProfile#update(AttributeChangeListener...)
  */
 public class EventAuditingAttributeChangeListener extends org.keycloak.userprofile.EventAuditingAttributeChangeListener {

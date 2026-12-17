@@ -1,9 +1,7 @@
-package cz.integsoft.keycloak.browser.authenticator.exception;
+package org.mbta.keycloak.browser.authenticator.exception;
 
 /**
  * Exception in case of a problem with communication with the queue.
- *
- * @author integsoft
  */
 public class QueueException extends Exception {
 

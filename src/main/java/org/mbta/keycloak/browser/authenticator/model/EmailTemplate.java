@@ -1,9 +1,7 @@
-package cz.integsoft.keycloak.browser.authenticator.model;
+package org.mbta.keycloak.browser.authenticator.model;
 
 /**
  * Email template model.
- *
- * @author integsoft
  */
 public class EmailTemplate {
 

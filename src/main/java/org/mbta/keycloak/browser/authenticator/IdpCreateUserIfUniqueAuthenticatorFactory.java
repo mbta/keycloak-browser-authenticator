@@ -1,13 +1,10 @@
-package cz.integsoft.keycloak.browser.authenticator;
+package org.mbta.keycloak.browser.authenticator;
 
 import org.keycloak.authentication.Authenticator;
 import org.keycloak.models.KeycloakSession;
 
 /**
  * IDP create user authenticator factory.
- *
- * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
- * @author Integsoft
  */
 public class IdpCreateUserIfUniqueAuthenticatorFactory extends org.keycloak.authentication.authenticators.broker.IdpCreateUserIfUniqueAuthenticatorFactory {
 

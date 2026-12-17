@@ -15,4 +15,4 @@
 # limitations under the License.
 #
 
-cz.integsoft.keycloak.browser.authenticator.requiredaction.UpdateProfile
+org.mbta.keycloak.browser.authenticator.requiredaction.UpdateProfile

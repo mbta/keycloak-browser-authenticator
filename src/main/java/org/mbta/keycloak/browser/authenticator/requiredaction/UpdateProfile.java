@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator.requiredaction;
+package org.mbta.keycloak.browser.authenticator.requiredaction;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -54,9 +54,9 @@ import com.amazonaws.services.sqs.AmazonSQSClientBuilder;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import cz.integsoft.keycloak.browser.authenticator.exception.QueueException;
-import cz.integsoft.keycloak.browser.authenticator.model.ProfileUpdateEvent;
-import cz.integsoft.keycloak.browser.authenticator.userprofile.EventAuditingAttributeChangeListener;
+import org.mbta.keycloak.browser.authenticator.exception.QueueException;
+import org.mbta.keycloak.browser.authenticator.model.ProfileUpdateEvent;
+import org.mbta.keycloak.browser.authenticator.userprofile.EventAuditingAttributeChangeListener;
 import jakarta.ws.rs.core.MultivaluedMap;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriBuilder;
@@ -65,8 +65,6 @@ import jakarta.ws.rs.core.UriInfo;
 
 /**
  * Update profile required action rewrite.
- *
- * @author integsoft
  */
 public class UpdateProfile implements RequiredActionProvider, RequiredActionFactory {
 

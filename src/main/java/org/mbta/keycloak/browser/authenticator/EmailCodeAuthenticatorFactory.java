@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator;
+package org.mbta.keycloak.browser.authenticator;
 
 import java.io.IOException;
 import java.util.List;
@@ -14,8 +14,6 @@ import org.keycloak.provider.ProviderConfigProperty;
 
 /**
  * Factory for authenticator sending and checking the generated code sent by email.
- *
- * @author integsoft
  */
 public class EmailCodeAuthenticatorFactory implements AuthenticatorFactory {
 

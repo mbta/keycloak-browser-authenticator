@@ -1,4 +1,4 @@
-package cz.integsoft.keycloak.browser.authenticator;
+package org.mbta.keycloak.browser.authenticator;
 
 import java.text.MessageFormat;
 import java.util.ArrayList;
@@ -28,14 +28,12 @@ import org.keycloak.theme.Theme;
 import org.keycloak.theme.beans.MessageFormatterMethod;
 import org.keycloak.theme.freemarker.FreeMarkerProvider;
 
-import cz.integsoft.keycloak.browser.authenticator.model.EmailTemplate;
+import org.mbta.keycloak.browser.authenticator.model.EmailTemplate;
 import jakarta.ws.rs.core.MultivaluedMap;
 import jakarta.ws.rs.core.Response;
 
 /**
  * Authenticator sending and checking the generated code sent by email.
- *
- * @author integsoft
  */
 public class EmailCodeAuthenticator extends AbstractLoginFormAuthenticator implements Authenticator {
 
